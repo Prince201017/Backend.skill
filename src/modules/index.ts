@@ -1,0 +1,16 @@
+export * as mod00 from './mod00-architecture-engine.ts';
+export * as mod01 from './mod01-domain-modeling.ts';
+export * as mod02 from './mod02-auth-authorization.ts';
+export * as mod03 from './mod03-databases-transactions.ts';
+export * as mod04 from './mod04-apis-payments-webhooks.ts';
+export * as mod05 from './mod05-file-uploads-malware.ts';
+export * as mod06 from './mod06-queues-observability.ts';
+export * as mod07 from './mod07-events-sagas-multitenancy.ts';
+export * as mod08 from './mod08-api-security-ssrf-crypto.ts';
+export * as mod10 from './mod10-omnichannel-notifications.ts';
+export * as mod11 from './mod11-baas-security.ts';
+export * as mod12 from './mod12-request-io-tracing.ts';
+export * as mod13 from './mod13-tenant-isolation-reliability.ts';
+export * as mod14 from './mod14-gateway-mcp-business-logic.ts';
+export * as mod15 from './mod15-security-evidence-engine.ts';
+export * as mod16 from './mod16-ai-codegen-guardrails.ts';

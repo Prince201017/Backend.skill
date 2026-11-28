@@ -1,0 +1,1161 @@
+{
+  "schemaVersion": "2.0.0",
+  "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+  "generatedAtIso": "2026-11-25T18:49:46.497Z",
+  "reviewer": "ci-automated-verifier",
+  "overallStatus": "VERIFIED_PASS",
+  "summary": {
+    "testsPassed": 62,
+    "testsFailed": 0,
+    "markdownAstPassed": true,
+    "markdownBlocksValidated": 46,
+    "supplyChainPassed": true,
+    "controlsTotal": 19,
+    "controlsVerified": 19,
+    "contractsTotal": 16,
+    "contractsVerified": 16,
+    "argonFindingsTotal": 12,
+    "argonFindingsVerified": 12
+  },
+  "supplyChain": {
+    "passed": true,
+    "findings": [],
+    "checkedFiles": 64,
+    "checkedPackages": 26
+  },
+  "markdownAst": {
+    "allPassed": true,
+    "totalValidatedBlocks": 46,
+    "totalDiagnostics": 0
+  },
+  "controls": [
+    {
+      "controlId": "SEC-ARCH-001",
+      "moduleId": "00",
+      "implementationFile": "src/modules/mod00-architecture-engine.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "VERIFY-19"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-FIN-001",
+      "moduleId": "01",
+      "implementationFile": "src/modules/mod01-domain-modeling.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-FIN-03"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-AUTH-001",
+      "moduleId": "02",
+      "implementationFile": "src/modules/mod02-auth-authorization.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-CRYPTO-01",
+        "P1-CRYPTO-02"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-AUTHZ-002",
+      "moduleId": "02",
+      "implementationFile": "src/modules/mod02-auth-authorization.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "VERIFY-04"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-DB-001",
+      "moduleId": "03",
+      "implementationFile": "src/modules/mod03-databases-transactions.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-QWS-04"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-PAY-001",
+      "moduleId": "04",
+      "implementationFile": "src/modules/mod04-apis-payments-webhooks.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-FIN-01"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-WEBHOOK-001",
+      "moduleId": "04",
+      "implementationFile": "src/modules/mod04-apis-payments-webhooks.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-QWS-01"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-FILE-001",
+      "moduleId": "05",
+      "implementationFile": "src/modules/mod05-file-uploads-malware.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-FILE-01",
+        "P1-FILE-02",
+        "P1-FILE-03"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-QUEUE-001",
+      "moduleId": "06",
+      "implementationFile": "src/modules/mod06-queues-observability.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-QWS-02"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-SAGA-001",
+      "moduleId": "07",
+      "implementationFile": "src/modules/mod07-events-sagas-multitenancy.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-QWS-03"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-RLS-001",
+      "moduleId": "07",
+      "implementationFile": "src/sql/07-multitenant-rls-and-sagas-schema.sql",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-PG-01",
+        "P1-PG-02",
+        "P1-PG-03",
+        "P1-PG-04",
+        "P1-PG-05"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-SSRF-001",
+      "moduleId": "08",
+      "implementationFile": "src/modules/mod08-api-security-ssrf-crypto.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-SSRF-01",
+        "P1-SSRF-02",
+        "P1-SSRF-03"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-NOTIFY-001",
+      "moduleId": "10",
+      "implementationFile": "src/modules/mod10-omnichannel-notifications.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "VERIFY-13"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-BAAS-001",
+      "moduleId": "11",
+      "implementationFile": "src/modules/mod11-baas-security.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "VERIFY-12",
+        "VERIFY-31"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-TRACE-001",
+      "moduleId": "12",
+      "implementationFile": "src/modules/mod12-request-io-tracing.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "VERIFY-32"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-TENANT-001",
+      "moduleId": "13",
+      "implementationFile": "src/modules/mod13-tenant-isolation-reliability.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-PG-01",
+        "P1-PG-02"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-MCP-001",
+      "moduleId": "14",
+      "implementationFile": "src/modules/mod14-gateway-mcp-business-logic.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-FIN-02",
+        "P1-MCP-01",
+        "P1-MCP-02"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-EVIDENCE-001",
+      "moduleId": "15",
+      "implementationFile": "src/modules/mod15-security-evidence-engine.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P0-MD-01",
+        "P0-EVIDENCE-01",
+        "P0-EVIDENCE-02"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "controlId": "SEC-CRYPTO-001",
+      "moduleId": "16",
+      "implementationFile": "src/modules/mod16-ai-codegen-guardrails.ts",
+      "exportedSymbolsVerified": true,
+      "missingSymbols": [],
+      "sectionHeadingVerified": true,
+      "testFileExists": true,
+      "missingTestIdsInSource": [],
+      "passedTestIds": [
+        "P1-CRYPTO-03"
+      ],
+      "failedTestIds": [],
+      "unrunTestIds": [],
+      "commitShaMatched": true,
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    }
+  ],
+  "contracts": [
+    {
+      "contractId": "CONTRACT-TENANT-GUC-MAC-01",
+      "name": "Transaction-Scoped Tenant & User GUC HMAC Context Contract",
+      "owningModule": "13",
+      "participatingModules": [
+        "01",
+        "03",
+        "07",
+        "13",
+        "16"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod13-tenant-isolation-reliability.ts",
+        "exportedSymbols": [
+          "withTenantTransaction",
+          "verifyDatabaseRoleRlsEnforcement"
+        ]
+      },
+      "requiredTestFile": "tests/p1-postgres-multitenant-security.test.ts",
+      "requiredTestIds": [
+        "P1-PG-01",
+        "P1-PG-02",
+        "P1-PG-03"
+      ],
+      "invariantSummary": "GUC MAC formulas `user:<uuid>:<txid>` and `<tenant_uuid>:<txid>` are bound via SET LOCAL and verified identically by SQL RLS functions and application transaction wrappers.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-PG-01",
+        "P1-PG-02",
+        "P1-PG-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-POSTGRES-RLS-DEFINER-02",
+      "name": "PostgreSQL 16 RLS, Canonical 3-Role & SECURITY DEFINER Hardening Contract",
+      "owningModule": "07",
+      "participatingModules": [
+        "01",
+        "03",
+        "07",
+        "11",
+        "13"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/sql/07-multitenant-rls-and-sagas-schema.sql",
+        "exportedSymbols": [
+          "security.verify_active_user_context",
+          "security.verify_active_tenant_context",
+          "security.constant_time_hex_equal_32"
+        ]
+      },
+      "requiredTestFile": "tests/p1-postgres-multitenant-security.test.ts",
+      "requiredTestIds": [
+        "P1-PG-04",
+        "P1-PG-05"
+      ],
+      "invariantSummary": "All tenant tables enforce FORCE ROW LEVEL SECURITY, runtime roles have NOSUPERUSER/NOBYPASSRLS, and SECURITY DEFINER functions pin search_path=pg_catalog with PUBLIC execute revoked.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-PG-04",
+        "P1-PG-05"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-DOUBLE-ENTRY-LEDGER-03",
+      "name": "Atomic Double-Entry Ledger & BigInt Financial Invariant Contract",
+      "owningModule": "01",
+      "participatingModules": [
+        "01",
+        "04",
+        "07",
+        "14"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod01-domain-modeling.ts",
+        "exportedSymbols": [
+          "persistBalancedJournalAtomically",
+          "computeJournalRequestHash",
+          "allocateProratedAmountExact",
+          "calculatePartialRefundCreditNote"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-FIN-03"
+      ],
+      "invariantSummary": "Every journal balances to zero per currency, prevents negative balance overdrafts, and hashes requests canonically without delimiter ambiguity.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-FIN-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-AUTH-IDENTITY-ASSERTION-04",
+      "name": "Server Identity Assertion & JWT/Refresh Family Lifecycle Contract",
+      "owningModule": "02",
+      "participatingModules": [
+        "02",
+        "13",
+        "14",
+        "16"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod02-auth-authorization.ts",
+        "exportedSymbols": [
+          "verifyJwtPenetrationSafe",
+          "rotateRefreshTokenWithReuseDetection",
+          "extractVerifiedApiGatewayUserInfo",
+          "authorizeActionFromTrustedStore"
+        ]
+      },
+      "requiredTestFile": "tests/p1-network-ssrf-files-crypto.test.ts",
+      "requiredTestIds": [
+        "P1-CRYPTO-01",
+        "P1-CRYPTO-02"
+      ],
+      "invariantSummary": "JWT verification enforces algorithm pinning, iss/aud/exp/nbf/crit validation, refresh reuse revokes entire token family, and ReBAC loads facts exclusively from trusted server stores.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-CRYPTO-01",
+        "P1-CRYPTO-02"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-OUTBOX-INBOX-HMAC-05",
+      "name": "Transactional Outbox Relay & Idempotent Inbox HMAC Contract",
+      "owningModule": "03",
+      "participatingModules": [
+        "03",
+        "06",
+        "07",
+        "13"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod03-databases-transactions.ts",
+        "exportedSymbols": [
+          "computeOutboxEventHmac",
+          "runCommittedOutboxRelayBatch",
+          "consumeEventIdempotently"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-QWS-04"
+      ],
+      "invariantSummary": "Events are signed with domain-separated HMAC-SHA256 and consumed inside a tenant-pinned transaction with unique inbox deduplication.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-QWS-04"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-PAYMENT-IDEMPOTENCY-FENCING-06",
+      "name": "Payment Idempotency Lease, Monotonic Fencing & Ambiguous Outcome Contract",
+      "owningModule": "04",
+      "participatingModules": [
+        "01",
+        "04",
+        "10",
+        "14"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod04-apis-payments-webhooks.ts",
+        "exportedSymbols": [
+          "executeWithIdempotencyLock",
+          "canonicalizeJsonDeep",
+          "verifyWebhookSignature",
+          "verifyAndProcessWebhookIdempotently"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-FIN-01",
+        "P1-QWS-01"
+      ],
+      "invariantSummary": "Concurrent duplicate keys execute once, payload mismatches reject with 409/conflict, expired leases transfer with strictly monotonic fencing tokens, and stale workers cannot commit.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-FIN-01",
+        "P1-QWS-01"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-UPLOAD-QUARANTINE-CDR-07",
+      "name": "Streaming Upload Security Gate, Malware Scan & CDR Promotion Contract",
+      "owningModule": "05",
+      "participatingModules": [
+        "02",
+        "05",
+        "11"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod05-file-uploads-malware.ts",
+        "exportedSymbols": [
+          "STREAM_FILE_WHITELIST",
+          "SecurityGateTransformStream",
+          "StreamingMultiStorageOrchestrator"
+        ]
+      },
+      "requiredTestFile": "tests/p1-network-ssrf-files-crypto.test.ts",
+      "requiredTestIds": [
+        "P1-FILE-01",
+        "P1-FILE-02",
+        "P1-FILE-03"
+      ],
+      "invariantSummary": "Uploads are validated on magic bytes, image dimensions, active payload tokens, malware scan pass, and CDR reconstruction before version-pinned promotion; cross-tenant downloads are blocked.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-FILE-01",
+        "P1-FILE-02",
+        "P1-FILE-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-QUEUE-LEASE-HEARTBEAT-08",
+      "name": "Async Queue Lease Heartbeat Fencing & Log Redaction Contract",
+      "owningModule": "06",
+      "participatingModules": [
+        "03",
+        "06",
+        "07",
+        "12"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod06-queues-observability.ts",
+        "exportedSymbols": [
+          "executeQueueWorkerJob",
+          "redactSensitiveFields",
+          "StructuredLogger"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-QWS-02"
+      ],
+      "invariantSummary": "Failed worker lease heartbeats abort execution immediately without marking the job failed or overwriting a newer worker’s fenced lease.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-QWS-02"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-DURABLE-SAGA-COMPENSATION-09",
+      "name": "Durable Saga Timeout Reconciliation & Compensation Quarantine Contract",
+      "owningModule": "07",
+      "participatingModules": [
+        "03",
+        "04",
+        "06",
+        "07"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod07-events-sagas-multitenancy.ts",
+        "exportedSymbols": [
+          "runOrResumeDurableSaga",
+          "SagaAmbiguousStepTimeoutError"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-QWS-03"
+      ],
+      "invariantSummary": "Ambiguous step timeouts halt in RECONCILIATION_REQUIRED instead of blindly compensating, and failed compensations quarantine safely for operator resolution.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-QWS-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-SSRF-PINNED-DIAL-10",
+      "name": "SSRF IP Classification, DNS-Pinning & Redirect Re-Validation Contract",
+      "owningModule": "08",
+      "participatingModules": [
+        "04",
+        "05",
+        "08",
+        "10",
+        "14"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod08-api-security-ssrf-crypto.ts",
+        "exportedSymbols": [
+          "isPrivateOrReservedIp",
+          "isAmbiguousIpv4Hostname",
+          "resolveAndPinSafeTarget",
+          "executePinnedSafeHttpsRequest",
+          "computeAuditChainHash"
+        ]
+      },
+      "requiredTestFile": "tests/p1-network-ssrf-files-crypto.test.ts",
+      "requiredTestIds": [
+        "P1-SSRF-01",
+        "P1-SSRF-02",
+        "P1-SSRF-03"
+      ],
+      "invariantSummary": "Outbound connections pin the exact validated public IP into the socket dialer, strip sensitive headers on cross-origin redirects, enforce wall-clock deadlines, and reject all private/transition/ambiguous encodings.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-SSRF-01",
+        "P1-SSRF-02",
+        "P1-SSRF-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-NOTIFICATION-BUDGET-FAILOVER-11",
+      "name": "Omnichannel Notification Budget Reservation & Safe Failover Contract",
+      "owningModule": "10",
+      "participatingModules": [
+        "04",
+        "08",
+        "10"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod10-omnichannel-notifications.ts",
+        "exportedSymbols": [
+          "dispatchSmsWithBudgetAndFailover",
+          "validateRecipientAndConsent",
+          "validateSafeEmailHeaderValue"
+        ]
+      },
+      "requiredTestFile": "tests/argon-segment2-verification.test.mjs",
+      "requiredTestIds": [
+        "VERIFY-13"
+      ],
+      "invariantSummary": "Post-acceptance DB commit errors never fail over to secondary SMS providers (avoiding duplicate sends) and mark reservations ambiguous for reconciliation.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "VERIFY-13"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-BAAS-TENANT-STATE-LOCK-12",
+      "name": "BaaS Firestore & Supabase Client State-Machine Lockdown Contract",
+      "owningModule": "11",
+      "participatingModules": [
+        "02",
+        "07",
+        "11"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod11-baas-security.ts",
+        "exportedSymbols": [
+          "evaluateFirestoreProjectRule"
+        ]
+      },
+      "requiredTestFile": "tests/argon-segment2-verification.test.mjs",
+      "requiredTestIds": [
+        "VERIFY-12",
+        "VERIFY-31"
+      ],
+      "invariantSummary": "Client SDKs cannot bypass tenant membership, mutate immutable identity columns, or transition server-controlled terminal states.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "VERIFY-12",
+        "VERIFY-31"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-TRACE-REDACTION-ENVELOPE-13",
+      "name": "Bounded Immutable Trace Context & Secret Redaction Envelope Contract",
+      "owningModule": "12",
+      "participatingModules": [
+        "06",
+        "12",
+        "13"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod12-request-io-tracing.ts",
+        "exportedSymbols": [
+          "runInRootTraceContext",
+          "executeTracedHop",
+          "exportCorrelatedTraceEnvelope"
+        ]
+      },
+      "requiredTestFile": "tests/argon-segment2-verification.test.mjs",
+      "requiredTestIds": [
+        "VERIFY-32"
+      ],
+      "invariantSummary": "Trace hops stay strictly bounded to 32 KB with fail-closed redaction and AsyncLocalStorage correlation across async boundaries.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "VERIFY-32"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-MAKER-CHECKER-MCP-14",
+      "name": "Maker-Checker ACID Commit-Before-Throw & MCP Tool Confused-Deputy Contract",
+      "owningModule": "14",
+      "participatingModules": [
+        "01",
+        "02",
+        "04",
+        "14"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod14-gateway-mcp-business-logic.ts",
+        "exportedSymbols": [
+          "computeCanonicalOperationHash",
+          "approvePendingFinancialOperation",
+          "executeVerifiedBusinessApprovalAndReservation",
+          "computeMcpUserConfirmationToken",
+          "executeMcpToolWithRuntimeAuthz"
+        ]
+      },
+      "requiredTestFile": "tests/p1-concurrency-payments-sagas-mcp.test.ts",
+      "requiredTestIds": [
+        "P1-FIN-02",
+        "P1-MCP-01",
+        "P1-MCP-02"
+      ],
+      "invariantSummary": "Maker-Checker rejects self-approval and commits REVOKED state before throwing on tamper; MCP enforces strict argument schemas, prototype-pollution immunity, and user/tenant-bound single-use confirmation tokens.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-FIN-02",
+        "P1-MCP-01",
+        "P1-MCP-02"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-CRYPTO-ENVELOPE-GLUE-15",
+      "name": "WeakMap Pinned Transaction Client, AES-256-GCM AAD Envelope & Realtime Revocation Contract",
+      "owningModule": "16",
+      "participatingModules": [
+        "02",
+        "08",
+        "13",
+        "16"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod16-ai-codegen-guardrails.ts",
+        "exportedSymbols": [
+          "withPinnedTenantTransaction",
+          "assertPinnedTenantTransactionClient",
+          "encryptEnvelopeAes256Gcm",
+          "decryptEnvelopeAes256Gcm",
+          "decodeStrictCanonicalBase64",
+          "createRevocationSafeRealtimeStreamController"
+        ]
+      },
+      "requiredTestFile": "tests/p1-network-ssrf-files-crypto.test.ts",
+      "requiredTestIds": [
+        "P1-CRYPTO-03"
+      ],
+      "invariantSummary": "Unforgeable WeakMap pinning prevents global pool leakage; AES-256-GCM enforces canonical Base64, random IVs, and tenant+keyId AAD binding; realtime streams terminate immediately on revocation.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P1-CRYPTO-03"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "contractId": "CONTRACT-EVIDENCE-COMMIT-BINDING-16",
+      "name": "Module 15 Section-Specific Control & Commit-Bound Evidence Contract",
+      "owningModule": "15",
+      "participatingModules": [
+        "09",
+        "15"
+      ],
+      "authoritativeImplementation": {
+        "file": "src/modules/mod15-security-evidence-engine.ts",
+        "exportedSymbols": [
+          "verifySecurityControlsWithEvidence",
+          "parseMarkdownSecurityChecklist"
+        ]
+      },
+      "requiredTestFile": "tests/p0-markdown-safety-and-evidence.test.ts",
+      "requiredTestIds": [
+        "P0-EVIDENCE-01",
+        "P0-EVIDENCE-02"
+      ],
+      "invariantSummary": "Security controls require explicit implementation symbols, existing bound test cases, and passing results tied to the exact commit SHA; unrelated tests never verify a control.",
+      "symbolsVerified": true,
+      "missingSymbols": [],
+      "testsPresentInSource": true,
+      "missingTestIds": [],
+      "passedTestIds": [
+        "P0-EVIDENCE-01",
+        "P0-EVIDENCE-02"
+      ],
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationStatus": "VERIFIED"
+    }
+  ],
+  "argonFindings": [
+    {
+      "findingId": "ARGON-AUDIT-001",
+      "severity": "CRITICAL",
+      "affectedModule": "CI/CD",
+      "affectedFile": "src/verification/supply-chain-audit.ts",
+      "implementation": "runSupplyChainAndGovernanceAudit",
+      "attackScenario": "CI workflow uses npm caching without package-lock.json and unpinned GitHub Action tags, skipping all security checks.",
+      "expectedBehavior": "CI uses pinned Bun + bun.lock + SHA-pinned actions and fails closed when any workflow or lockfile check breaks.",
+      "testId": "P2-SUPPLY-01",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-002",
+      "severity": "CRITICAL",
+      "affectedModule": "15",
+      "affectedFile": "src/verification/markdown-ast-validator.ts",
+      "implementation": "validateMarkdownTypeScriptSyntaxStatic",
+      "attackScenario": "Untrusted Markdown PR injects executable JavaScript inside fenced code blocks evaluated via new Function() in test harness.",
+      "expectedBehavior": "Markdown examples are validated strictly by non-executing TypeScript AST parsing; malicious payloads never execute.",
+      "testId": "P0-MD-01",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-003",
+      "severity": "CRITICAL",
+      "affectedModule": "15",
+      "affectedFile": "src/modules/mod15-security-evidence-engine.ts",
+      "implementation": "verifySecurityControlsWithEvidence",
+      "attackScenario": "Unrelated code block in same Markdown file or unrelated passing test ID certifies a security control as VERIFIED_FIXED.",
+      "expectedBehavior": "Control verification requires section-specific symbol resolution, explicit 1:1 test binding, and exact commit SHA match.",
+      "testId": "P0-EVIDENCE-01",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-004",
+      "severity": "CRITICAL",
+      "affectedModule": "07",
+      "affectedFile": "src/sql/07-multitenant-rls-and-sagas-schema.sql",
+      "implementation": "security.verify_active_tenant_context",
+      "attackScenario": "Pooled connection reuse leaks tenant GUC, superuser/BYPASSRLS bypasses RLS, or SECURITY DEFINER search_path allows shadowing.",
+      "expectedBehavior": "FORCE RLS, SET LOCAL GUC MAC isolation, NOBYPASSRLS enforcement, and search_path=pg_catalog with PUBLIC execute revoked.",
+      "testId": "P1-PG-05",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-005",
+      "severity": "CRITICAL",
+      "affectedModule": "04",
+      "affectedFile": "src/modules/mod04-apis-payments-webhooks.ts",
+      "implementation": "executeWithIdempotencyLock",
+      "attackScenario": "Concurrent payment retries, payload tampering on same idempotency key, expired lease race, or stale worker overwrite.",
+      "expectedBehavior": "Single execution per key, payload mismatch rejection, monotonic fencing token takeover, and stale worker commit denial.",
+      "testId": "P1-FIN-01",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-006",
+      "severity": "CRITICAL",
+      "affectedModule": "14",
+      "affectedFile": "src/modules/mod14-gateway-mcp-business-logic.ts",
+      "implementation": "executeVerifiedBusinessApprovalAndReservation",
+      "attackScenario": "Maker attempts self-approval, revoked member executes approval, or payload is tampered post-approval.",
+      "expectedBehavior": "Self-approval and revoked members are blocked; tampered approval commits REVOKED state atomically before throwing.",
+      "testId": "P1-FIN-02",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-007",
+      "severity": "CRITICAL",
+      "affectedModule": "01",
+      "affectedFile": "src/modules/mod01-domain-modeling.ts",
+      "implementation": "persistBalancedJournalAtomically",
+      "attackScenario": "Unbalanced ledger journal, negative balance overdraft, or cross-tenant account posting injection.",
+      "expectedBehavior": "Ledger rejects unbalanced postings, enforces non-negative balances, and binds postings strictly to tenant accounts.",
+      "testId": "P1-FIN-03",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-008",
+      "severity": "HIGH",
+      "affectedModule": "06",
+      "affectedFile": "src/modules/mod06-queues-observability.ts",
+      "implementation": "executeQueueWorkerJob",
+      "attackScenario": "Worker loses lease heartbeat under GC pause and attempts to fail or complete a job already leased to another worker.",
+      "expectedBehavior": "Lost heartbeat aborts signal immediately and prevents stale worker from mutating job failure/completion state.",
+      "testId": "P1-QWS-02",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-009",
+      "severity": "CRITICAL",
+      "affectedModule": "14",
+      "affectedFile": "src/modules/mod14-gateway-mcp-business-logic.ts",
+      "implementation": "executeMcpToolWithRuntimeAuthz",
+      "attackScenario": "Prompt-injected MCP tool executes unauthorized mutation, pollutes __proto__, passes NaN/circular args, or replays cross-tenant confirmation token.",
+      "expectedBehavior": "Strict schema validation rejects prototype pollution/extra keys/non-finite args and requires user+tenant-bound single-use confirmation token.",
+      "testId": "P1-MCP-01",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-010",
+      "severity": "CRITICAL",
+      "affectedModule": "08",
+      "affectedFile": "src/modules/mod08-api-security-ssrf-crypto.ts",
+      "implementation": "executePinnedSafeHttpsRequest",
+      "attackScenario": "DNS rebinding flips target to 169.254.169.254 between lookup and dial, or redirect chain leaks Authorization header into private CIDR.",
+      "expectedBehavior": "Dialer connects exclusively to validated pinned IP, blocks all private/transition/ambiguous IPs, re-validates redirects, and strips cross-origin auth headers.",
+      "testId": "P1-SSRF-02",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-011",
+      "severity": "CRITICAL",
+      "affectedModule": "05",
+      "affectedFile": "src/modules/mod05-file-uploads-malware.ts",
+      "implementation": "StreamingMultiStorageOrchestrator",
+      "attackScenario": "Attacker uploads polyglot/pixel-bomb file, triggers malware scan or CDR failure, or accesses unapproved/cross-tenant quarantine object.",
+      "expectedBehavior": "Upload gate aborts polyglots and pixel bombs, fails closed on scanner/CDR errors, never promotes before approval, and blocks cross-tenant access.",
+      "testId": "P1-FILE-02",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    },
+    {
+      "findingId": "ARGON-AUDIT-012",
+      "severity": "CRITICAL",
+      "affectedModule": "16",
+      "affectedFile": "src/modules/mod16-ai-codegen-guardrails.ts",
+      "implementation": "decryptEnvelopeAes256Gcm",
+      "attackScenario": "Attacker tampers AES-GCM tag/AAD, supplies non-canonical Base64, replays expired JWT/refresh token, or breaks audit hash chain.",
+      "expectedBehavior": "AES-GCM enforces canonical Base64, auth tag, and tenant+keyId AAD binding; JWT/refresh/audit chain fail closed on tampering or replay.",
+      "testId": "P1-CRYPTO-03",
+      "testResult": "PASS",
+      "commitSha": "702f34534a2619de03d19204abea1e2e66e2a713",
+      "verificationDate": "2026-11-25T18:49:46.497Z",
+      "reviewer": "ci-automated-verifier",
+      "status": "VERIFIED_FIXED",
+      "failureReasons": []
+    }
+  ]
+}

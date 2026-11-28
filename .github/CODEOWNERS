@@ -1,0 +1,19 @@
+# Repository Security & Architecture Code Ownership
+# Enforces mandatory security review on security modules, SQL policies, verification harness, and CI gates.
+
+# Authoritative security implementations and SQL RLS/ledger schemas
+/src/modules/ @Prince201017
+/src/sql/ @Prince201017
+/src/verification/ @Prince201017
+
+# Verification test suites and regression harnesses
+/tests/ @Prince201017
+
+# CI/CD workflows, supply-chain governance, and branch protection policy
+/.github/ @Prince201017
+/package.json @Prince201017
+/bun.lock @Prince201017
+/tsconfig.json @Prince201017
+
+# Architectural skill specifications
+/skills/ @Prince201017

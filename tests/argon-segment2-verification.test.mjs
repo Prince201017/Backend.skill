@@ -4,63 +4,35 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { Readable } from 'node:stream';
-import { createRequire } from 'node:module';
 import ts from 'typescript';
+import * as mod00 from '../src/modules/mod00-architecture-engine.ts';
+import * as mod01 from '../src/modules/mod01-domain-modeling.ts';
+import * as mod02 from '../src/modules/mod02-auth-authorization.ts';
+import * as mod03 from '../src/modules/mod03-databases-transactions.ts';
+import * as mod04 from '../src/modules/mod04-apis-payments-webhooks.ts';
+import * as mod05 from '../src/modules/mod05-file-uploads-malware.ts';
+import * as mod06 from '../src/modules/mod06-queues-observability.ts';
+import * as mod07 from '../src/modules/mod07-events-sagas-multitenancy.ts';
+import * as mod08 from '../src/modules/mod08-api-security-ssrf-crypto.ts';
+import * as mod10 from '../src/modules/mod10-omnichannel-notifications.ts';
+import * as mod11 from '../src/modules/mod11-baas-security.ts';
+import * as mod12 from '../src/modules/mod12-request-io-tracing.ts';
+import * as mod13 from '../src/modules/mod13-tenant-isolation-reliability.ts';
+import * as mod14 from '../src/modules/mod14-gateway-mcp-business-logic.ts';
+import * as mod15 from '../src/modules/mod15-security-evidence-engine.ts';
+import * as mod16 from '../src/modules/mod16-ai-codegen-guardrails.ts';
+import { validateAllSkillMarkdownDocs } from '../src/verification/markdown-ast-validator.ts';
 
-const nativeRequire = createRequire(import.meta.url);
 const ROOT = process.cwd();
-const loadedModulesCache = new Map();
 
-function loadModuleFromMarkdown(mdRelativePath, blockIndices = null) {
-  const fullPath = path.join(ROOT, mdRelativePath);
+function loadSqlBlocksFromFile(sqlRelativePath) {
+  const fullPath = path.join(ROOT, sqlRelativePath);
   const content = fs.readFileSync(fullPath, 'utf8');
-  const regex = /^```typescript\r?\n([\s\S]*?)^```\s*$/gm;
-  const blocks = [];
-  let match;
-  while ((match = regex.exec(content)) !== null) {
-    blocks.push(match[1]);
-  }
-  const selected = blockIndices ? blockIndices.map((idx) => blocks[idx]) : blocks;
-  const combinedTs = selected.join('\n\n');
-  const transpiled = ts.transpileModule(combinedTs, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-      esModuleInterop: true,
-      strict: false,
-    },
-  }).outputText;
-
-  const customRequire = (id) => {
-    if (id.includes('13-critical-risk-audit-reliability-and-production-readiness')) {
-      return loadedModulesCache.get('mod13');
-    }
-    return nativeRequire(id);
-  };
-
-  const mod = { exports: {} };
-  const fn = new Function('exports', 'require', 'module', '__filename', '__dirname', transpiled);
-  fn(mod.exports, customRequire, mod, fullPath, path.dirname(fullPath));
-  return mod.exports;
+  return content
+    .split(/^-- === SECTION BLOCK \d+ ===\r?\n/m)
+    .slice(1)
+    .map((code) => ({ language: 'sql', code: code.trim() }));
 }
-
-const mod00 = loadModuleFromMarkdown('skills/00-execution-intelligence-architecture-engine.md');
-const mod01 = loadModuleFromMarkdown('skills/01-domain-modeling-fields-timestamps-ids.md');
-const mod02 = loadModuleFromMarkdown('skills/02-auth-authorization-fingerprinting-security.md');
-const mod03 = loadModuleFromMarkdown('skills/03-databases-polyglot-storage-transactions.md');
-const mod04 = loadModuleFromMarkdown('skills/04-apis-payments-webhooks-resilience.md');
-const mod05 = loadModuleFromMarkdown('skills/05-file-uploads-multi-storage-malware-scanning.md');
-const mod06 = loadModuleFromMarkdown('skills/06-async-queues-observability-testing-devops.md');
-const mod07 = loadModuleFromMarkdown('skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md');
-const mod08 = loadModuleFromMarkdown('skills/08-api-security-secrets-dr-networking-microservices-ai-governance.md');
-const mod10 = loadModuleFromMarkdown('skills/10-omnichannel-notifications-email-messaging-security.md');
-const mod11 = loadModuleFromMarkdown('skills/11-baas-providers-supabase-firebase-amplified-security.md');
-const mod12 = loadModuleFromMarkdown('skills/12-request-io-tracing-service-visualization-and-log-correlation.md');
-const mod13 = loadModuleFromMarkdown('skills/13-critical-risk-audit-reliability-and-production-readiness.md');
-loadedModulesCache.set('mod13', mod13);
-const mod14 = loadModuleFromMarkdown('skills/14-api-gateway-mcp-quotas-and-business-logic-engine.md');
-const mod15 = loadModuleFromMarkdown('skills/15-security-hardening-checklist-and-markdown-parser.md');
-const mod16 = loadModuleFromMarkdown('skills/16-ai-codegen-failure-modes-and-glue-layer-guardrails.md');
 
 function signServerIdentityAssertion(claims, secret) {
   const payloadB64 = Buffer.from(JSON.stringify(claims), 'utf8').toString('base64url');
@@ -202,8 +174,8 @@ test('VERIFY-01 [Application & Cross-Module GUC MAC]: Missing/weak GUC secret, f
   assert.equal(setTenantId, tenantId);
   assert.equal(setTenantMac, expectedTenantMac);
 
-  // Verify SQL schema in Module 07 creates `extensions` schema and uses `extensions.hmac`
-  const sql07 = fs.readFileSync(path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'), 'utf8');
+  // Verify authoritative SQL schema in src/sql/07 creates `extensions` schema and uses `extensions.hmac`
+  const sql07 = fs.readFileSync(path.join(ROOT, 'src/sql/07-multitenant-rls-and-sagas-schema.sql'), 'utf8');
   assert.match(sql07, /CREATE SCHEMA IF NOT EXISTS extensions;/);
   assert.match(sql07, /CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;/);
 });
@@ -212,13 +184,7 @@ test('VERIFY-01-LIVE-POSTGRES-RLS [Live PostgreSQL Database Engine Verification]
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const sql07 = fs.readFileSync(
-    path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'),
-    'utf8'
-  );
-  const sqlBlocks07 = mod15.extractFencedCodeBlocksDetailed(sql07, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks;
+  const sqlBlocks07 = loadSqlBlocksFromFile('src/sql/07-multitenant-rls-and-sagas-schema.sql');
   // Find the Section 5 Cryptographic Tenant Context & RLS SQL block
   const rlsBlock = sqlBlocks07.find((b) => b.code.includes('CREATE OR REPLACE FUNCTION security.verify_active_tenant_context'));
   assert.ok(rlsBlock, 'Expected Module 07 Section 5 RLS SQL block');
@@ -1327,66 +1293,51 @@ test('VERIFY-17 & VERIFY-18: Repository-wide anti-pattern scan across skills/00.
 // ============================================================================
 // VERIFY-19: Chunk 3 Strict TypeScript Compilation & Nested/Malformed Fence Parser
 // ============================================================================
-test('VERIFY-19: All executable TypeScript blocks across Modules 00..16 compile cleanly under strict TypeScript (--strict) & Module 15 handles nested/malformed fences (DEVIL-62)', () => {
-  const skillsDir = path.join(ROOT, 'skills');
-  const mdFileNames = fs
-    .readdirSync(skillsDir)
-    .filter((f) => /^\d{2}-.*\.md$/.test(f))
-    .sort();
+test('VERIFY-19: All authoritative TypeScript modules (src/modules/mod*.ts) compile cleanly under strict TypeScript (--strict), Markdown docs pass static AST validation & Module 15 handles nested/malformed fences (DEVIL-62)', () => {
+  const modulesDir = path.join(ROOT, 'src/modules');
+  const tsFiles = fs
+    .readdirSync(modulesDir)
+    .filter((f) => f.endsWith('.ts'))
+    .sort()
+    .map((f) => path.join(modulesDir, f));
 
-  const tempDir = path.join(ROOT, '.tmp-ts-verify');
-  fs.mkdirSync(tempDir, { recursive: true });
+  const compilerOptions = {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.NodeNext,
+    moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    allowImportingTsExtensions: true,
+    strict: true,
+    noImplicitAny: true,
+    strictNullChecks: true,
+    skipLibCheck: true,
+    noEmit: true,
+  };
 
-  try {
-    const generatedFiles = [];
-    for (const mdFile of mdFileNames) {
-      const raw = fs.readFileSync(path.join(skillsDir, mdFile), 'utf8');
-      const extracted = mod15.extractFencedCodeBlocksDetailed(raw, {
-        allowedLanguages: new Set(['typescript', 'ts']),
-      });
-      assert.equal(
-        extracted.malformedUnclosedCount,
-        0,
-        `Module ${mdFile} contains unclosed/malformed Markdown code fences`
-      );
-      if (extracted.blocks.length === 0) continue;
+  const program = ts.createProgram(tsFiles, compilerOptions);
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  const formattedErrors = diagnostics.map((d) => {
+    const file = d.file ? path.basename(d.file.fileName) : 'global';
+    const line =
+      d.file && d.start !== undefined
+        ? d.file.getLineAndCharacterOfPosition(d.start).line + 1
+        : 0;
+    const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n');
+    return `${file}:${line} - TS${d.code}: ${msg}`;
+  });
 
-      const tsFilePath = path.join(tempDir, mdFile.replace(/\.md$/, '.ts'));
-      fs.writeFileSync(tsFilePath, extracted.blocks.map((b) => b.code).join('\n\n'), 'utf8');
-      generatedFiles.push(tsFilePath);
-    }
+  assert.deepEqual(
+    formattedErrors,
+    [],
+    `Expected zero TypeScript --strict diagnostics across authoritative modules, found:\n${formattedErrors.join('\n')}`
+  );
 
-    const compilerOptions = {
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.NodeNext,
-      moduleResolution: ts.ModuleResolutionKind.NodeNext,
-      strict: true,
-      noImplicitAny: true,
-      strictNullChecks: true,
-      skipLibCheck: true,
-      noEmit: true,
-    };
-
-    const program = ts.createProgram(generatedFiles, compilerOptions);
-    const diagnostics = ts.getPreEmitDiagnostics(program);
-    const formattedErrors = diagnostics.map((d) => {
-      const file = d.file ? path.basename(d.file.fileName) : 'global';
-      const line =
-        d.file && d.start !== undefined
-          ? d.file.getLineAndCharacterOfPosition(d.start).line + 1
-          : 0;
-      const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n');
-      return `${file}:${line} - TS${d.code}: ${msg}`;
-    });
-
-    assert.deepEqual(
-      formattedErrors,
-      [],
-      `Expected zero TypeScript --strict diagnostics across Modules 00..16, found:\n${formattedErrors.join('\n')}`
-    );
-  } finally {
-    fs.rmSync(tempDir, { recursive: true, force: true });
-  }
+  // Non-executing static AST validation of all 18 Markdown skill files
+  const astReport = validateAllSkillMarkdownDocs(ROOT);
+  assert.equal(
+    astReport.allPassed,
+    true,
+    `Expected all 18 Markdown skill docs to pass static AST validation: ${JSON.stringify(astReport.files.filter((f) => !f.passed))}`
+  );
 
   // Test Module 15 nested 4-backtick fence extraction and malformed unclosed fence rejection
   const nestedAndMalformedMd = [
@@ -1434,26 +1385,30 @@ test('VERIFY-19: All executable TypeScript blocks across Modules 00..16 compile 
 // ============================================================================
 test('VERIFY-20: SQL migrations in Modules 01, 07, 11 enforce clean-DB prerequisite ordering, valid CTE batch updates, and all 15 Cross-Module Contracts (DEVIL-62)', () => {
   const mod01Content = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
+    path.join(ROOT, 'src/sql/01-ledger-double-entry-schema.sql'),
     'utf8'
   );
   const mod07Content = fs.readFileSync(
+    path.join(ROOT, 'src/sql/07-multitenant-rls-and-sagas-schema.sql'),
+    'utf8'
+  );
+  const mod07DocContent = fs.readFileSync(
     path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'),
     'utf8'
   );
   const mod11Content = fs.readFileSync(
-    path.join(ROOT, 'skills/11-baas-providers-supabase-firebase-amplified-security.md'),
+    path.join(ROOT, 'src/sql/11-supabase-rls-schema.sql'),
     'utf8'
   );
   const skillMaster = fs.readFileSync(path.join(ROOT, 'skills/SKILL.md'), 'utf8');
 
   // 1. Module 07 must NOT contain invalid PostgreSQL `UPDATE ... ORDER BY ... LIMIT`
   assert.doesNotMatch(
-    mod07Content,
+    mod07Content + '\n' + mod07DocContent,
     /\bUPDATE\s+orders\s+SET\s+[^;]*?\bORDER\s+BY\b[^;]*?\bLIMIT\b/i
   );
-  assert.match(mod07Content, /WITH\s+batch\s+AS\s*\(\s*SELECT\s+id\s+FROM\s+public\.orders/i);
-  assert.match(mod07Content, /FOR\s+UPDATE\s+SKIP\s+LOCKED/i);
+  assert.match(mod07DocContent, /WITH\s+batch\s+AS\s*\(\s*SELECT\s+id\s+FROM\s+public\.orders/i);
+  assert.match(mod07DocContent, /FOR\s+UPDATE\s+SKIP\s+LOCKED/i);
 
   // 2. Module 15 anti-pattern scanner must catch invalid PostgreSQL `UPDATE ... ORDER BY ... LIMIT`
   const badSqlCheck = mod15.parseMarkdownSecurityChecklist([
@@ -1724,13 +1679,7 @@ test('VERIFY-22: PostgreSQL 16+ Database-Layer Ledger Referential Integrity (ARG
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const mod01Content = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
-    'utf8'
-  );
-  const sqlBlocks = mod15.extractFencedCodeBlocksDetailed(mod01Content, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks;
+  const sqlBlocks = loadSqlBlocksFromFile('src/sql/01-ledger-double-entry-schema.sql');
   assert.ok(sqlBlocks.length >= 3, 'Expected at least 3 SQL blocks in Module 01 (DDL, Preflight, Migration)');
 
   const authoritativeDdlSql = sqlBlocks[0].code;
@@ -2230,13 +2179,7 @@ test('VERIFY-23: PostgreSQL 16+ Database-Layer Deferred Enforcement, RLS & Canon
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const mod01Content = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
-    'utf8'
-  );
-  const sqlBlocks = mod15.extractFencedCodeBlocksDetailed(mod01Content, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks;
+  const sqlBlocks = loadSqlBlocksFromFile('src/sql/01-ledger-double-entry-schema.sql');
 
   const authoritativeDdlSql = sqlBlocks[0].code;
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -2475,21 +2418,8 @@ test('VERIFY-24: Chunk 3 Independent Red-Team Adversarial Matrix (ARGON-LEDGER-0
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const mod01Content = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
-    'utf8'
-  );
-  const mod07Content = fs.readFileSync(
-    path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'),
-    'utf8'
-  );
-
-  const sqlBlocks01 = mod15.extractFencedCodeBlocksDetailed(mod01Content, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks;
-  const sqlBlocks07 = mod15.extractFencedCodeBlocksDetailed(mod07Content, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks;
+  const sqlBlocks01 = loadSqlBlocksFromFile('src/sql/01-ledger-double-entry-schema.sql');
+  const sqlBlocks07 = loadSqlBlocksFromFile('src/sql/07-multitenant-rls-and-sagas-schema.sql');
 
   const authoritativeDdlSql = sqlBlocks01[0].code;
   const preflightQueriesSql = sqlBlocks01[1].code;
@@ -3037,22 +2967,9 @@ test('VERIFY-25: Concurrent PostgreSQL Transaction Contention — Overdraft Prev
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const mod01Content = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
-    'utf8'
-  );
-  const mod07Content = fs.readFileSync(
-    path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'),
-    'utf8'
-  );
-  const authoritativeDdlSql = mod15.extractFencedCodeBlocksDetailed(mod01Content, {
-    allowedLanguages: new Set(['sql']),
-  }).blocks[0].code;
-  const mod07RlsSql = mod15
-    .extractFencedCodeBlocksDetailed(mod07Content, {
-      allowedLanguages: new Set(['sql']),
-    })
-    .blocks.find((b) => b.code.includes('CREATE OR REPLACE FUNCTION security.verify_active_tenant_context')).code;
+  const authoritativeDdlSql = loadSqlBlocksFromFile('src/sql/01-ledger-double-entry-schema.sql')[0].code;
+  const mod07RlsSql = loadSqlBlocksFromFile('src/sql/07-multitenant-rls-and-sagas-schema.sql')
+    .find((b) => b.code.includes('CREATE OR REPLACE FUNCTION security.verify_active_tenant_context')).code;
 
   const db = new PGlite({ extensions: { pgcrypto } });
   try {
@@ -3728,22 +3645,12 @@ test('VERIFY-28 [Live PGlite Tenants/Members RLS, Ledger Column Locks, Outbox & 
   const { PGlite } = await import('@electric-sql/pglite');
   const { pgcrypto } = await import('@electric-sql/pglite/contrib/pgcrypto');
 
-  const sql07 = fs.readFileSync(
-    path.join(ROOT, 'skills/07-events-realtime-sagas-migrations-sql-multitenancy-search.md'),
-    'utf8'
-  );
-  const rlsBlock07 = mod15
-    .extractFencedCodeBlocksDetailed(sql07, { allowedLanguages: new Set(['sql']) })
-    .blocks.find((b) => b.code.includes('CREATE OR REPLACE FUNCTION security.verify_active_tenant_context'));
+  const rlsBlock07 = loadSqlBlocksFromFile('src/sql/07-multitenant-rls-and-sagas-schema.sql')
+    .find((b) => b.code.includes('CREATE OR REPLACE FUNCTION security.verify_active_tenant_context'));
   assert.ok(rlsBlock07);
 
-  const sql01 = fs.readFileSync(
-    path.join(ROOT, 'skills/01-domain-modeling-fields-timestamps-ids.md'),
-    'utf8'
-  );
-  const ledgerBlock01 = mod15
-    .extractFencedCodeBlocksDetailed(sql01, { allowedLanguages: new Set(['sql']) })
-    .blocks.find((b) => b.code.includes('CREATE TABLE IF NOT EXISTS public.ledger_accounts'));
+  const ledgerBlock01 = loadSqlBlocksFromFile('src/sql/01-ledger-double-entry-schema.sql')
+    .find((b) => b.code.includes('CREATE TABLE IF NOT EXISTS public.ledger_accounts'));
   assert.ok(ledgerBlock01);
 
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -4568,13 +4475,8 @@ test('VERIFY-31 [Mod 05 Upload Buffering/Scan & Mod 11 Firestore/Live PGlite Sup
 
   // 5. Live PGlite execution of Module 11 Supabase RLS SQL
   const { PGlite } = await import('@electric-sql/pglite');
-  const sql11 = fs.readFileSync(
-    path.join(ROOT, 'skills/11-baas-providers-supabase-firebase-amplified-security.md'),
-    'utf8'
-  );
-  const supabaseBlock = mod15
-    .extractFencedCodeBlocksDetailed(sql11, { allowedLanguages: new Set(['sql']) })
-    .blocks.find((b) => b.code.includes('CREATE TABLE IF NOT EXISTS public.projects'));
+  const supabaseBlock = loadSqlBlocksFromFile('src/sql/11-supabase-rls-schema.sql')
+    .find((b) => b.code.includes('CREATE TABLE IF NOT EXISTS public.projects'));
   assert.ok(supabaseBlock);
 
   const db = new PGlite();

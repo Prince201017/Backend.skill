@@ -210,3 +210,18 @@ In accordance with the ARGON — DEVILSCANNER operating rules, the following ite
 ### 5.4 Evidence-Based Final Security Assessment
 - **Specification & Reference Implementation Security Rating**: **A- (ARGON DevilScanner-Hardened Reference Standard; Verified Across `VERIFY-01` through `VERIFY-32` Including Embedded PostgreSQL 16 PGlite RLS & Ledger Execution)**
 - **Justification**: All 76 ARGON — DEVILSCANNER findings (`DEVIL-01` through `DEVIL-76`) plus `ARGON-LEDGER-001/002/003/005` and `ARGON-ROLE-004` have been reproduced, root-cause fixed in executable TypeScript, SQL, Lua, and Firestore Rules across `SKILL.md` and Modules `00`–`16`, compiled with `tsc --strict` (`VERIFY-19`), scanned with zero anti-pattern violations (`VERIFY-17`), and verified via `node:test` (`VERIFY-01`–`VERIFY-32`, including live PGlite PostgreSQL 16 execution of `Mod 01`, `Mod 07`, and `Mod 11` RLS/triggers). The rating remains **A-** (rather than A+) strictly because production external infrastructure daemons (`UNRESOLVED-INFRA-01`..`04`: dedicated PostgreSQL 16 cluster, Redis 7, ClamAV `clamd`, and VPC egress firewalls) must be verified in the target deployment environment.
+
+
+---
+
+## 6. Redesigned 13-Field ARGON DevilScanner Verification Schema (Commit-Bound)
+
+> **Authoritative Implementation**: `src/verification/argon-devilscanner.ts` & `src/verification/generate-evidence-report.ts`
+
+Every ARGON finding is evaluated mechanically against real test execution results bound to the exact Git commit SHA. A finding may transition to `VERIFIED_FIXED` **only** when:
+1. Its declared `implementation` symbol resolves statically in `affectedFile`.
+2. Its declared `testId` exists in its bound adversarial test file and executes with `testResult = PASS`.
+3. `commitSha` matches the active CI commit SHA (`GITHUB_SHA`).
+
+Required 13 fields per finding record:
+`findingId`, `severity`, `affectedModule`, `affectedFile`, `implementation`, `attackScenario`, `expectedBehavior`, `testId`, `testResult`, `commitSha`, `verificationDate`, `reviewer`, `status` (`DETECTED` | `UNVERIFIED` | `VERIFIED_FIXED` | `ACCEPTED_RISK`).
